@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { chapters, chapterHref, sources } from '../../data/site';
+export function getStaticPaths() { return chapters.map(chapter => ({ params: { slug: chapter.slug }, props: { chapter } })); }
+const { chapter: c } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const next = chapters[c.id];
+const prev = chapters[c.id - 2];
+---
+<Base title={c.title} description={c.intro} current="modul">
+  <div class="wrap chapter-page" data-current-chapter={c.id}>
+    <div class="breadcrumb"><a href={`${base}#modul`}>Berkas materi</a><span aria-hidden="true">/</span><span>Bab {String(c.id).padStart(2, '0')}</span></div>
+    <header class="chapter-header"><div class="chapter-heading-meta"><span class="section-label">{c.category}</span><span>{c.minutes} menit baca</span></div><h1 data-intro>{c.title}</h1><p class="lead">{c.intro}</p><div class="chapter-controls"><a class="btn btn-outline" href="#ringkasan"><span>Ringkasan cepat</span><span aria-hidden="true">↓</span></a><button class="text-link" id="print-chapter" type="button">Cetak / simpan PDF <span aria-hidden="true">↗</span></button></div></header>
+    <div class="reading-layout">
+      <aside class="reading-sidebar" aria-label="Navigasi bab">
+        <div class="sidebar-inner"><span class="section-label">Dalam bab ini</span><nav aria-label="Bagian materi"><a href="#ringkasan">Ringkasan cepat</a>{c.sections.map((s, i) => <a href={`#bagian-${i + 1}`}>{s.title}</a>)}<a href="#kasus">Contoh kasus</a><a href="#istilah">Istilah kunci</a><a href="#referensi">Referensi</a></nav><details class="all-chapters"><summary>Semua bab</summary><ol>{chapters.map(ch => <li><a href={chapterHref(ch)} aria-current={ch.id === c.id ? 'page' : undefined}>{String(ch.id).padStart(2, '0')} · {ch.title}</a></li>)}</ol></details></div>
+      </aside>
+      <article class="reading-content">
+        <section id="ringkasan" class="summary-box"><span class="section-label">Inti dalam satu menit</span><h2>Ringkasan cepat</h2><ul>{c.summary.map(s => <li>{s}</li>)}</ul></section>
+        <section class="learning-goals"><h2>Setelah bab ini, kamu bisa …</h2><ul>{c.goals.map(g => <li>{g}</li>)}</ul></section>
+        {c.sections.map((s, i) => <section id={`bagian-${i + 1}`} class="reading-section"><span class="part-ref">CATATAN {String(c.id).padStart(2, '0')}.{i + 1}</span><h2>{s.title}</h2>{s.paragraphs.map(p => <p>{p}</p>)}{s.bullets && <ul>{s.bullets.map(b => <li>{b}</li>)}</ul>}</section>)}
+        {c.id === 7 && <section class="reading-section"><h2>Matriks keputusan opini</h2><div class="table-scroll" role="region" aria-label="Matriks opini, geser untuk membaca semua kolom" tabindex="0"><table><caption>Bukti dan dampak menentukan opini (SA 705)</caption><thead><tr><th scope="col">Kondisi</th><th scope="col">Material, tidak pervasif</th><th scope="col">Material dan pervasif</th></tr></thead><tbody><tr><th scope="row">Salah saji diketahui</th><td>Wajar dengan pengecualian</td><td>Tidak wajar</td></tr><tr><th scope="row">Bukti tidak cukup</th><td>Wajar dengan pengecualian</td><td>Tidak menyatakan pendapat</td></tr></tbody></table></div></section>}
+        <aside class="correction"><span class="section-label">Luruskan pemahaman</span><p>{c.correction}</p></aside>
+        <section id="kasus" class="case-box"><span class="section-label">Latihan penalaran</span><h2>{c.example.title}</h2><p>{c.example.story}</p><ol>{c.example.steps.map(s => <li>{s}</li>)}</ol></section>
+        <section id="istilah" class="reading-section"><h2>Istilah kunci</h2><dl class="terms">{c.terms.map(([term, meaning]) => <div><dt>{term}</dt><dd>{meaning}</dd></div>)}</dl></section>
+        <section id="referensi" class="chapter-references"><h2>Jejak sumber</h2><p><strong>Materi dasar:</strong> {c.original}. Slide diberikan pengguna, tidak dipublikasikan ulang.</p><p><strong>Rujukan pendalaman:</strong> {c.standards}.</p><ul>{sources.filter(s => c.sourceIds.includes(s.id)).map(s => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}: {s.title} ↗</a></li>)}</ul><p class="small muted">Dirangkum dengan kata sendiri. Periksa versi dan tanggal efektif standar untuk penggunaan profesional. Contoh dan perhitungan adalah ilustrasi pembelajaran.</p></section>
+        <div class="complete-block"><div><h2>Satu bab lebih paham.</h2><p>Tandai setelah selesai membaca. Kamu bisa membatalkannya kapan saja.</p></div><button class="btn" id="complete-chapter" data-id={c.id} aria-pressed="false" type="button"><span>Tandai selesai</span><span aria-hidden="true">✓</span></button><p id="progress-message" class="small" role="status"></p></div>
+        <nav class="chapter-pagination" aria-label="Bab sebelum dan sesudah"><div>{prev && <a href={chapterHref(prev)}><span class="small muted">← Bab sebelumnya</span><strong>{prev.title}</strong></a>}</div><a href={next ? chapterHref(next) : `${base}#ujian`}><span class="small muted">{next ? 'Bab selanjutnya' : 'Langkah selanjutnya'} →</span><strong>{next ? next.title : 'Uji pemahamanmu'}</strong></a></nav>
+      </article>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { chapters, chapterHref } from '../data/site';
+import { exams } from '../data/questions.mjs';
+const base = import.meta.env.BASE_URL;
+---
+<Base>
+  <section class="hero wrap">
+    <div class="hero-meta"><span>Laboratorium auditing</span><span>Ruang belajar mandiri <span class="status-dot"></span></span></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 data-intro>Bukti dulu.<br />Opini kemudian.</h1>
+        <p class="hero-desc">Pahami alur audit, rapikan cara berpikir, lalu uji pemahamanmu. Satu berkas belajar untuk EACC4417.</p>
+        <div class="actions"><a class="btn" href={chapterHref(chapters[0])}><span>Mulai belajar</span><span aria-hidden="true">↗</span></a><a class="text-link" href="#ujian">Coba simulasi <span aria-hidden="true">↓</span></a></div>
+        <p class="hero-note">Dari materi kuliah, diperdalam dengan rujukan profesi.</p>
+      </div>
+      <div class="file-scene" aria-label="Indeks sembilan bab pembelajaran">
+        <div class="file-back" aria-hidden="true"></div>
+        <div class="working-file">
+          <div class="file-top"><span>BERKAS / EACC4417</span><span>01 / 09</span></div>
+          <span class="file-small">Catatan pembelajaran</span>
+          <p class="file-title">Dari risiko<br />ke kesimpulan.</p>
+          <div class="file-rule" aria-hidden="true"></div>
+          <div class="evidence"><span>Risiko</span><span>Prosedur</span><span>Bukti</span><span>Opini</span></div>
+          <div class="file-bottom"><span id="file-selected">01 / Dasar audit & kertas kerja</span><span aria-hidden="true">✓</span></div>
+        </div>
+        <div class="file-tabs">
+          {chapters.map(c => <a href={chapterHref(c)} data-file-tab={c.id} data-title={c.title} class:list={['file-tab', { selected: c.id === 1 }]} aria-label={`${String(c.id).padStart(2, '0')}, bab ${c.id}: ${c.title}`}>{String(c.id).padStart(2, '0')}</a>)}
+        </div>
+        <span class="scene-caption">Sembilan bab. Satu alur audit.</span>
+      </div>
+    </div>
+    <div class="facts"><div><strong>09</strong><span>Bab pembelajaran<br />Ringkas & mendalam</span></div><div><strong>80</strong><span>Soal orisinal<br />Dalam dua paket ujian</span></div><div><strong>100<span class="unit"> min</span></strong><span>Waktu per paket<br />Latihan ritme ujian</span></div></div>
+  </section>
+
+  <section id="modul" class="curriculum wrap section">
+    <div class="section-intro">
+      <span class="section-label">Berkas materi</span>
+      <h2>Bangun dasar.<br />Ikuti alurnya.</h2>
+      <p>Satu paket belajar dengan sembilan bab. Baca ringkasannya dulu, lalu masuk ke detail dan contoh kasus.</p>
+      <div class="study-progress"><span id="study-count">0 dari 9 bab ditandai selesai</span><div class="progress-track"><span id="study-bar"></span></div><small>Penanda belajar, bukan nilai akademik.</small></div>
+      <a class="text-link" id="continue-study" href={chapterHref(chapters[0])}>Buka bab pertama <span aria-hidden="true">↗</span></a>
+    </div>
+    <ol class="chapter-list">
+      {chapters.map(c => <li><a class="chapter-row" href={chapterHref(c)} data-chapter-row={c.id}><span class="chapter-no">{String(c.id).padStart(2, '0')}</span><span class="chapter-info"><span class="chapter-category">{c.category}</span><h3>{c.title}</h3><span class="chapter-short">{c.short}</span></span><span class="chapter-tail"><span class="chapter-done" data-done={c.id} hidden>Selesai ✓</span><span class="read-time">{c.minutes} min baca</span><span class="row-arrow" aria-hidden="true">↗</span></span></a></li>)}
+    </ol>
+  </section>
+
+  <section id="ujian" class="exam-section">
+    <div class="wrap exam-section-grid">
+      <div class="section-intro">
+        <span class="section-label">Meja ujian</span><h2>Sudah paham?<br />Buktikan.</h2>
+        <p>Dua paket, dua kesempatan memetakan pemahaman. Empat pilihan jawaban, mencakup seluruh bab dan pengayaan materi.</p>
+        <ul class="plain-list"><li>40 soal × 100 menit per paket</li><li>Timer berjalan meski halaman ditutup</li><li>Skor dan pembahasan setelah selesai</li></ul>
+        <p class="small muted">Simulasi mandiri bergaya ujian berbatas waktu. Bukan replika sistem atau ketentuan resmi UT.</p>
+      </div>
+      <div class="exam-tickets">{exams.map((exam, i) => <a class="exam-ticket" href={`${base}ujian/${exam.id}/`}><div class="ticket-top"><span>SIMULASI {String(i + 1).padStart(2, '0')}</span><span>40 soal / 100 min</span></div><div class="ticket-main"><div><h3>{exam.title}</h3><p>{exam.subtitle}</p></div><span class="ticket-letter" aria-hidden="true">{exam.id.toUpperCase()}</span></div><div class="ticket-bottom"><span data-exam-status={exam.id}>Siap dikerjakan</span><span class="row-arrow" aria-hidden="true">↗</span></div></a>)}</div>
+    </div>
+  </section>
+  <section class="source-teaser wrap section">
+    <span class="section-label">Belajar dengan pijakan</span>
+    <div><h2>Bukan sekadar<br />menyalin slide.</h2><p>Materi dari delapan berkas kuliah dirangkai ulang, diperiksa, dan diperdalam dengan rujukan UT, Standar Audit IAPI, serta pengenalan ATLAS dari Kemenkeu.</p><a class="text-link" href={`${base}sumber/`}>Lihat sumber & catatan <span aria-hidden="true">↗</span></a></div>
+    <div class="source-note"><span class="source-note-mark" aria-hidden="true">“</span><p>Kesimpulan yang baik selalu punya jejak bukti.</p><span>Prinsip belajar berkas ini</span></div>
+  </section>
+</Base>

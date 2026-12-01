@@ -1,0 +1,85 @@
+---
+import { site } from '../data/site';
+import '../styles/site.css';
+interface Props { title?: string; description?: string; current?: string; }
+const { title, description = site.description, current = '' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const fullTitle = title ? `${title} | Berkas belajar` : 'Laboratorium auditing | Berkas belajar';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0c131c" />
+    <script is:inline>
+      // Interrupted cross-document transitions are expected (Back/rapid navigation).
+      for (const name of ['pageswap', 'pagereveal']) {
+        addEventListener(name, event => {
+          const transition = event.viewTransition;
+          if (!transition) return;
+          transition.ready.catch(() => {});
+          transition.finished.catch(() => {});
+          transition.updateCallbackDone.catch(() => {});
+        });
+      }
+    </script>
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+    <link rel="sitemap" href={`${base}sitemap.xml`} />
+    <link rel="preload" href={`${base}fonts/manrope-400_700-normal.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${base}fonts/newsreader-400-normal.woff2`} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${site.url}og.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${site.url}og.png`} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'WebSite',
+      name: site.name, url: site.url, inLanguage: 'id', description,
+    })} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Langsung ke isi</a>
+    <header class="header wrap">
+      <a href={base} class="brand">
+        <svg aria-hidden="true" viewBox="0 0 32 36" width="28" height="32"><path d="M3 7h20v24H3zM8 3h20v24M8 13h10M8 18h10M8 23h6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+        <span>Berkas <span class="brand-sub">belajar.</span></span>
+      </a>
+      <nav aria-label="Navigasi utama">
+        <a class="draw" aria-current={current === 'modul' ? 'page' : undefined} href={`${base}#modul`}>Materi</a>
+        <a class="draw" aria-current={current === 'ujian' ? 'page' : undefined} href={`${base}#ujian`}>Simulasi<span class="desktop-only"> ujian</span></a>
+        <a class="draw" aria-current={current === 'sumber' ? 'page' : undefined} href={`${base}sumber/`}>Sumber</a>
+      </nav>
+      <span class="header-ref desktop-only">EACC4417 <span class="tiny-square"></span></span>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-top"><a href={base} class="footer-word">Belajar. Uji. Pahami.</a><span class="footer-ref">Berkas mandiri<br />Laboratorium auditing</span></div>
+        <div class="footer-bottom">
+          <p>Bukan situs resmi Universitas Terbuka.<br />Materi dan soal latihan mandiri, bukan soal resmi UT.</p>
+          <div><a href={`${base}sumber/`}>Sumber & catatan</a><a href={site.repo} target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+          <span>Tanpa akun.<br />Progres tersimpan di perangkat ini.</span>
+        </div>
+      </div>
+    </footer>
+    <script>
+      import { boot } from '../scripts/motion';
+      import { initProgress } from '../scripts/progress';
+      boot();
+      initProgress();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /soal-auditing/
+Sitemap: https://amiroh157.github.io/soal-auditing/sitemap.xml

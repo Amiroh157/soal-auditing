@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { exams } from '../../data/questions.mjs';
+export function getStaticPaths() { return exams.map(exam => ({ params: { id: exam.id }, props: { exam } })); }
+const { exam } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<Base title={`Simulasi ${exam.title}`} description={`${exam.title}: ${exam.subtitle}. Latihan mandiri Laboratorium Auditing, 40 soal dan 100 menit. Jawaban tersimpan, lengkap dengan skor dan pembahasan.`} current="ujian">
+  <div class="wrap exam-page" data-exam-id={exam.id}>
+    <div class="breadcrumb"><a href={`${base}#ujian`}>Meja ujian</a><span>/</span><span>{exam.title}</span></div>
+    <header class="exam-header"><div><span class="section-label">{exam.subtitle}</span><h1>Simulasi {exam.title.toLowerCase()}.</h1></div><span class="exam-code">EACC4417<br />40 soal / 100 menit</span></header>
+    <noscript><div class="correction">Aktifkan JavaScript untuk mengerjakan simulasi. Materi pembelajaran tetap dapat dibaca tanpa JavaScript.</div></noscript>
+    <section id="exam-intro" class="exam-intro">
+      <div><h2>Ambil waktu.<br />Pikirkan buktinya.</h2><p>{exam.description} Semua bab masuk dalam paket ini.</p><ul class="instruction-list"><li>Pilih satu jawaban A, B, C, atau D. Benar mendapat 1 poin; salah atau kosong mendapat 0. Tidak ada pengurangan nilai.</li><li>Urutan soal diacak setiap percobaan. Kamu bisa berpindah soal dan menandai ragu.</li><li>Waktu 100 menit dimulai saat menekan mulai. Tidak ada jeda; timer tetap berjalan saat tab atau halaman ditutup.</li><li>Jawaban disimpan di browser ini. Saat waktu habis, ujian otomatis diselesaikan, termasuk saat halaman dibuka kembali.</li><li>Skor, rincian per bab, dan pembahasan muncul setelah selesai. Tidak ada batas kelulusan resmi.</li></ul><p class="small muted">Latihan mandiri, bukan soal atau platform resmi UT.</p></div>
+      <div class="start-card"><span class="section-label">Berkas ujian {exam.id.toUpperCase()}</span><strong>100<span>menit</span></strong><p id="attempt-info">Siapkan waktu tanpa gangguan. Pilih mulai ketika kamu siap.</p><button type="button" id="start-exam" class="btn"><span>Mulai ujian</span><span aria-hidden="true">↗</span></button><p class="small muted">Satu percobaan aktif per paket.<br />Hasil terakhir disimpan di perangkat.</p></div>
+    </section>
+    <div id="exam-storage-warning" class="correction" role="status" hidden>Penyimpanan browser tidak tersedia. Jawaban tidak dapat dipulihkan jika halaman dimuat ulang. Biarkan halaman terbuka selama ujian.</div>
+    <section id="exam-active" hidden aria-label="Pengerjaan soal">
+      <div class="compact-exam-status"><span>Sisa waktu <strong id="compact-time">100:00</strong></span><button class="text-link" id="show-question-map" type="button">Peta soal ↑</button></div>
+      <div class="exam-workspace">
+        <div class="question-pane">
+          <div class="question-meta"><span id="question-position"></span><span id="question-chapter"></span></div>
+          <form id="question-form"><fieldset><legend id="question-prompt" tabindex="-1"></legend><div id="question-options"></div></fieldset></form>
+          <div class="question-actions"><button type="button" class="flag-button" id="flag-question" aria-pressed="false"><span aria-hidden="true">⚑</span> Tandai ragu</button><button type="button" class="small text-link" id="clear-answer">Kosongkan jawaban</button></div>
+          <div class="question-navigation"><button type="button" class="btn btn-outline" id="prev-question"><span>← Sebelumnya</span></button><button type="button" class="btn" id="next-question"><span>Selanjutnya</span><span aria-hidden="true">→</span></button></div>
+          <p class="small muted" id="save-status" role="status"></p>
+        </div>
+        <aside class="exam-dashboard" aria-label="Waktu dan navigasi soal"><div class="timer-panel"><span class="section-label">Sisa waktu</span><div id="timer" role="timer" aria-label="Sisa waktu ujian">100:00</div><div class="progress-track"><span id="time-bar"></span></div><p id="timer-announcement" class="small" role="status" aria-live="polite">Waktu tidak dapat dijeda.</p></div><div class="question-map"><div class="map-heading"><h2>Peta soal</h2><span id="answered-count">0/40</span></div><div id="question-grid"></div><div class="map-legend"><span><i class="legend-answered"></i>Terjawab</span><span><i class="legend-flagged"></i>Ragu</span><span><i></i>Kosong</span></div></div><button class="btn btn-outline" id="submit-exam" type="button"><span>Selesaikan ujian</span><span aria-hidden="true">✓</span></button></aside>
+      </div>
+    </section>
+    <section id="exam-results" hidden aria-label="Hasil ujian"></section>
+    <dialog id="submit-dialog" aria-labelledby="dialog-title"><form method="dialog"><span class="section-label">Periksa sekali lagi</span><h2 id="dialog-title">Selesaikan ujian?</h2><p id="submit-summary"></p><p>Setelah diselesaikan, jawaban tidak dapat diubah. Kamu bisa membaca pembahasan atau memulai percobaan baru.</p><div class="dialog-actions"><button class="btn btn-outline" value="cancel">Kembali</button><button class="btn" id="confirm-submit" value="submit">Ya, selesaikan</button></div></form></dialog>
+  </div>
+  <script>
+    import { initExam } from '../../scripts/exam';
+    initExam();
+  </script>
+</Base>
