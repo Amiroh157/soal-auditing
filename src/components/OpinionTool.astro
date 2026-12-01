@@ -1,0 +1,36 @@
+<section class="opinion-tool" aria-labelledby="opinion-heading">
+  <span class="section-label">Kertas keputusan / O-01</span>
+  <h2 id="opinion-heading">Ubah kondisi.<br />Uji kesimpulan.</h2>
+  <p>Pakai matriks SA 705 untuk menelusuri alasan, bukan menghafal nama opini. Coba bedakan salah saji yang diketahui dengan kemungkinan salah saji karena bukti tidak cukup.</p>
+  <div class="opinion-fields">
+    <label>01 / Dasar masalah<select id="opinion-evidence" disabled><option value="misstatement">Bukti cukup: ada salah saji yang diketahui</option><option value="limitation">Bukti tidak cukup dan tepat</option></select></label>
+    <label>02 / Tingkat dampak<select id="opinion-impact" disabled><option value="immaterial">Tidak material</option><option value="material">Material, tetapi tidak pervasif</option><option value="pervasive">Material dan pervasif</option></select></label>
+  </div>
+  <div class="opinion-result" role="status" aria-live="polite"><strong id="opinion-name">Opini tanpa modifikasian</strong><p id="opinion-reason">Dengan asumsi seluruh ketentuan lain terpenuhi, salah saji tidak material tidak menjadi dasar modifikasi opini.</p></div>
+  <p class="small muted">Alat penalaran sederhana, bukan penentu opini otomatis. Pertimbangkan konteks, seluruh bukti, pengungkapan, serta ketentuan khusus seperti SA 570.</p>
+  <noscript><p class="small">Aktifkan JavaScript untuk mengubah kondisi. Matriks keputusan di atas tetap bisa dibaca tanpa JavaScript.</p></noscript>
+</section>
+<script>
+  const evidence = document.querySelector<HTMLSelectElement>('#opinion-evidence');
+  const impact = document.querySelector<HTMLSelectElement>('#opinion-impact');
+  if (evidence) evidence.disabled = false;
+  if (impact) impact.disabled = false;
+  function updateOpinion() {
+    const limitation = evidence!.value === 'limitation', effect = impact!.value;
+    let name = 'Opini tanpa modifikasian';
+    let reason = limitation
+      ? 'Jika kemungkinan dampak tidak material dan auditor memiliki basis yang memadai untuk laporan secara keseluruhan, keterbatasan ini tidak dengan sendirinya memodifikasi opini.'
+      : 'Dengan asumsi seluruh ketentuan lain terpenuhi, salah saji tidak material tidak menjadi dasar modifikasi opini.';
+    if (effect === 'material') {
+      name = 'Wajar dengan pengecualian';
+      reason = limitation ? 'Bukti tidak cukup, tetapi kemungkinan dampak salah saji material dan tidak pervasif. Ini dasar pengecualian karena keterbatasan bukti.' : 'Bukti menunjukkan salah saji material, tetapi dampaknya tidak pervasif. Ini dasar pengecualian karena salah saji.';
+    } else if (effect === 'pervasive') {
+      name = limitation ? 'Tidak menyatakan pendapat' : 'Opini tidak wajar';
+      reason = limitation ? 'Auditor tidak memperoleh bukti cukup dan tepat, dan kemungkinan dampaknya material serta pervasif. Jangan menyamakannya dengan salah saji yang sudah terbukti.' : 'Auditor memiliki bukti bahwa salah saji material dan pervasif. Kesimpulannya tidak wajar, bukan disclaimer.';
+    }
+    document.querySelector('#opinion-name')!.textContent = name;
+    document.querySelector('#opinion-reason')!.textContent = reason;
+  }
+  evidence?.addEventListener('change', updateOpinion);
+  impact?.addEventListener('change', updateOpinion);
+</script>

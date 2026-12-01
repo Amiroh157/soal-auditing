@@ -16,7 +16,7 @@ const base = import.meta.env.BASE_URL;
     </section>
     <div id="exam-storage-warning" class="correction" role="status" hidden>Penyimpanan browser tidak tersedia. Jawaban tidak dapat dipulihkan jika halaman dimuat ulang. Biarkan halaman terbuka selama ujian.</div>
     <section id="exam-active" hidden aria-label="Pengerjaan soal">
-      <div class="compact-exam-status"><span>Sisa waktu <strong id="compact-time">100:00</strong></span><button class="text-link" id="show-question-map" type="button">Peta soal ↑</button></div>
+      <div class="compact-exam-status"><span role="timer" aria-label="Sisa waktu ujian">Sisa waktu <strong id="compact-time">100:00</strong></span><button class="text-link" id="show-question-map" type="button">Peta soal ↓</button></div>
       <div class="exam-workspace">
         <div class="question-pane">
           <div class="question-meta"><span id="question-position"></span><span id="question-chapter"></span></div>
@@ -25,7 +25,7 @@ const base = import.meta.env.BASE_URL;
           <div class="question-navigation"><button type="button" class="btn btn-outline" id="prev-question"><span>← Sebelumnya</span></button><button type="button" class="btn" id="next-question"><span>Selanjutnya</span><span aria-hidden="true">→</span></button></div>
           <p class="small muted" id="save-status" role="status"></p>
         </div>
-        <aside class="exam-dashboard" aria-label="Waktu dan navigasi soal"><div class="timer-panel"><span class="section-label">Sisa waktu</span><div id="timer" role="timer" aria-label="Sisa waktu ujian">100:00</div><div class="progress-track"><span id="time-bar"></span></div><p id="timer-announcement" class="small" role="status" aria-live="polite">Waktu tidak dapat dijeda.</p></div><div class="question-map"><div class="map-heading"><h2>Peta soal</h2><span id="answered-count">0/40</span></div><div id="question-grid"></div><div class="map-legend"><span><i class="legend-answered"></i>Terjawab</span><span><i class="legend-flagged"></i>Ragu</span><span><i></i>Kosong</span></div></div><button class="btn btn-outline" id="submit-exam" type="button"><span>Selesaikan ujian</span><span aria-hidden="true">✓</span></button></aside>
+        <aside class="exam-dashboard" aria-label="Waktu dan navigasi soal"><div class="timer-panel"><span class="section-label">Sisa waktu</span><div id="timer" role="timer" aria-label="Sisa waktu ujian">100:00</div><div class="progress-track"><span id="time-bar"></span></div><p id="timer-announcement" class="small" role="status" aria-live="polite">Waktu tidak dapat dijeda.</p></div><details class="question-map" id="map-details" open><summary class="map-heading"><span>Peta soal</span><span><span id="answered-count">0/40</span> ▾</span></summary><div id="question-grid"></div><div class="map-legend"><span><i class="legend-answered"></i>Terjawab</span><span><i class="legend-flagged"></i>Ragu</span><span><i></i>Kosong</span></div></details><button class="btn btn-outline" id="submit-exam" type="button"><span>Selesaikan ujian</span><span aria-hidden="true">✓</span></button></aside>
       </div>
     </section>
     <section id="exam-results" hidden aria-label="Hasil ujian"></section>

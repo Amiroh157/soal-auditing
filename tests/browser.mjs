@@ -43,6 +43,12 @@ try {
   assert.equal(await page.locator('#complete-chapter').getAttribute('aria-pressed'),'true');
   await page.goto(url);
   assert.match(await page.locator('#study-count').textContent(),/^1 dari 9/);
+  await page.goto(url+'modul/evaluasi-opini/');
+  await page.locator('#opinion-evidence').selectOption('limitation');
+  await page.locator('#opinion-impact').selectOption('pervasive');
+  assert.equal(await page.locator('#opinion-name').textContent(),'Tidak menyatakan pendapat');
+  await page.locator('#opinion-evidence').selectOption('misstatement');
+  assert.equal(await page.locator('#opinion-name').textContent(),'Opini tidak wajar');
   await page.goto(url+'ujian/a/');
   await page.locator('#start-exam').click();
   await page.locator('#question-options .option').nth(1).click();
@@ -72,6 +78,11 @@ try {
   await page.screenshot({path:`${out}/mobile-results.png`,fullPage:true});
   await page.locator('#review-filter').selectOption('flagged');
   assert.equal(await page.locator('.review-item').count(),1);
+  await page.locator('#review-filter').selectOption('all');
+  await page.locator('#review-chapter').selectOption('1');
+  assert.equal(await page.locator('.review-item').count(),5);
+  await page.locator('#toggle-reviews').click();
+  assert.equal(await page.locator('.review-item details[open]').count(),5);
   await page.reload();
   assert.equal(await page.locator('.review-item').count(),40);
   await page.locator('#retry-exam').click();

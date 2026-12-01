@@ -85,3 +85,11 @@ No explainer figure needed: native text and a small semantic risk/procedure tabl
 ## QA
 Two production screenshot and functional passes required. Reports and external critic kept in
 .shots (not published). No score claims without evidence.
+
+### Review improvements
+Independent first evidence-only score: 7.10. Fixed accessible names, aborted view-transition
+promise handling, selected-tab feedback. Phone exam is now question-first, with one visible
+compact timer and a collapsed question map after the question. Review is collapsible with
+chapter/status filters. Chapter 7 includes a decision working paper for applying SA 705.
+Removed the non-informative status dot as the final accessory cut. Deliberate idle stillness
+remains appropriate for a concentration tool. No award or professional-certification claims.

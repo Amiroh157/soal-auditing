@@ -1,6 +1,7 @@
 ---
 import { site } from '../data/site';
 import '../styles/site.css';
+import '../styles/refinements.css';
 interface Props { title?: string; description?: string; current?: string; }
 const { title, description = site.description, current = '' } = Astro.props;
 const base = import.meta.env.BASE_URL;

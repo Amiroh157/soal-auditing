@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { chapters, chapterHref, sources } from '../../data/site';
+import OpinionTool from '../../components/OpinionTool.astro';
 export function getStaticPaths() { return chapters.map(chapter => ({ params: { slug: chapter.slug }, props: { chapter } })); }
 const { chapter: c } = Astro.props;
 const base = import.meta.env.BASE_URL;
@@ -20,6 +21,7 @@ const prev = chapters[c.id - 2];
         <section class="learning-goals"><h2>Setelah bab ini, kamu bisa …</h2><ul>{c.goals.map(g => <li>{g}</li>)}</ul></section>
         {c.sections.map((s, i) => <section id={`bagian-${i + 1}`} class="reading-section"><span class="part-ref">CATATAN {String(c.id).padStart(2, '0')}.{i + 1}</span><h2>{s.title}</h2>{s.paragraphs.map(p => <p>{p}</p>)}{s.bullets && <ul>{s.bullets.map(b => <li>{b}</li>)}</ul>}</section>)}
         {c.id === 7 && <section class="reading-section"><h2>Matriks keputusan opini</h2><div class="table-scroll" role="region" aria-label="Matriks opini, geser untuk membaca semua kolom" tabindex="0"><table><caption>Bukti dan dampak menentukan opini (SA 705)</caption><thead><tr><th scope="col">Kondisi</th><th scope="col">Material, tidak pervasif</th><th scope="col">Material dan pervasif</th></tr></thead><tbody><tr><th scope="row">Salah saji diketahui</th><td>Wajar dengan pengecualian</td><td>Tidak wajar</td></tr><tr><th scope="row">Bukti tidak cukup</th><td>Wajar dengan pengecualian</td><td>Tidak menyatakan pendapat</td></tr></tbody></table></div></section>}
+        {c.id === 7 && <OpinionTool />}
         <aside class="correction"><span class="section-label">Luruskan pemahaman</span><p>{c.correction}</p></aside>
         <section id="kasus" class="case-box"><span class="section-label">Latihan penalaran</span><h2>{c.example.title}</h2><p>{c.example.story}</p><ol>{c.example.steps.map(s => <li>{s}</li>)}</ol></section>
         <section id="istilah" class="reading-section"><h2>Istilah kunci</h2><dl class="terms">{c.terms.map(([term, meaning]) => <div><dt>{term}</dt><dd>{meaning}</dd></div>)}</dl></section>
