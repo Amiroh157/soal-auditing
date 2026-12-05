@@ -1,5 +1,6 @@
 import { load, save, clearOwnData } from './storage';
 import { chapters, chapterHref } from '../data/site';
+import { EXAM_VERSION } from '../data/questions.mjs';
 export function initProgress() {
   const getDone = () => {
     const raw = load<unknown>('chapters', []);
@@ -26,7 +27,8 @@ export function initProgress() {
     }
     document.querySelectorAll<HTMLElement>('[data-exam-status]').forEach(el => {
       const attempt = load<any>(`exam-${el.dataset.examStatus}`, null);
-      if (attempt?.finishedAt) el.textContent = 'Sudah dikerjakan · lihat hasil';
+      if (attempt?.version !== EXAM_VERSION) el.textContent = 'Siap dikerjakan';
+      else if (attempt?.finishedAt) el.textContent = 'Sudah dikerjakan · lihat hasil';
       else if (attempt?.deadline) el.textContent = 'Ada percobaan aktif · lanjutkan';
     });
   };

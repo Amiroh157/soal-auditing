@@ -11,6 +11,30 @@ Delapan slide pengguna diringkas, tidak dipublikasikan ulang. Tambahan riset dan
 dijelaskan di halaman `/sumber/`, dengan rujukan tiap bab dan tiap pembahasan soal.
 Semua perusahaan dan angka pada kasus merupakan ilustrasi pembelajaran.
 
+## Revisi soal versi 2
+
+Seluruh 80 soal awal diganti kasus orisinal untuk latihan persiapan UAS Akuntansi tingkat lanjut,
+bukan sekadar ditambah beberapa soal sulit. Rancangan mengikuti lingkup daftar isi EACC4417 UT,
+delapan bahan pengguna, dan prinsip Standar Audit yang dirujuk di pembahasan.
+
+- **Paket A:** prosedur, bukti, pengujian siklus, dan rekonsiliasi.
+- **Paket B:** temuan, jurnal koreksi, evaluasi materialitas, dan pelaporan.
+- **Tiap paket:** 7 penerapan, 14 analisis, 14 perhitungan, 5 keputusan opini/pelaporan.
+  Klasifikasi menunjukkan kompetensi dominan; satu kasus dapat menguji beberapa kompetensi.
+- Sembilan bab tetap mendapat 4 atau 5 soal per paket. Semua soal berdiri sendiri untuk randomisasi.
+- Pengecoh menggunakan prosedur yang salah sasaran, beda periode, kekeliruan perhitungan atau jurnal,
+  serta perbedaan salah saji dan keterbatasan bukti. Tidak ada soal definisi langsung.
+- Rancangan dan batasan juga tersedia di `/sumber/#rancangan-soal`.
+
+Tidak ada naskah atau kisi-kisi UAS resmi yang digunakan sebagai dasar pencocokan. Kemiripan dengan
+ujian aktual tidak dapat dijamin, dan kesulitan belum divalidasi UT atau diuji secara psikometrik.
+Kasus going concern yang secara eksplisit menyebut SA 570 (Revisi 2021) mengikuti pendekatan versi itu.
+Perhitungan menyebut asumsi akuntansi yang diperlukan; persentase materialitas/kerugian bukan tarif wajib.
+
+`EXAM_VERSION = 2` mencegah penggunaan kunci baru pada percobaan versi 1. Percobaan dan hasil lama
+tidak ditampilkan sebagai hasil paket baru; mulai ujian mengganti data lama paket tersebut.
+Penanda bab selesai tidak dihapus. Timer tetap 100 menit.
+
 ## Menjalankan
 
 Node.js 24 LTS atau lebih baru.

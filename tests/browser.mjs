@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import { exams, DURATION_MS } from '../src/data/questions.mjs';
+import { exams, DURATION_MS, EXAM_VERSION } from '../src/data/questions.mjs';
 import { createAttempt } from '../src/scripts/exam-core.mjs';
 const url = process.env.TEST_URL || 'http://127.0.0.1:4400/soal-auditing/';
 const out = `.shots/${process.env.QA_PASS || 'pass1'}`;
@@ -49,8 +49,20 @@ try {
   assert.equal(await page.locator('#opinion-name').textContent(),'Tidak menyatakan pendapat');
   await page.locator('#opinion-evidence').selectOption('misstatement');
   assert.equal(await page.locator('#opinion-name').textContent(),'Opini tidak wajar');
+  const legacy=createAttempt(exams[0]);
+  legacy.version=EXAM_VERSION-1;
+  legacy.finishedAt=Date.now();
+  for(const q of exams[0].questions) legacy.answers[q.id]=q.answer;
+  await page.evaluate(a=>localStorage.setItem('berkas-audit:exam-a',JSON.stringify(a)),legacy);
+  await page.goto(url);
+  assert.equal(await page.locator('[data-exam-status="a"]').textContent(),'Siap dikerjakan');
+  assert.match(await page.locator('#study-count').textContent(),/^1 dari 9/);
   await page.goto(url+'ujian/a/');
+  assert.equal(await page.locator('#exam-intro').isVisible(),true);
   await page.locator('#start-exam').click();
+  const fresh=await page.evaluate(()=>JSON.parse(localStorage.getItem('berkas-audit:exam-a')));
+  assert.equal(fresh.version,EXAM_VERSION);
+  assert.deepEqual(fresh.answers,{});
   await page.locator('#question-options .option').nth(1).click();
   await page.locator('#flag-question').click();
   const first=await page.evaluate(()=>JSON.parse(localStorage.getItem('berkas-audit:exam-a')));
@@ -130,6 +142,29 @@ try {
   for(const path of ['', 'modul/materialitas-going-concern/', 'ujian/b/', 'sumber/']) {
     await sp.goto(url+path);
     await check(sp,`320-${path||'home'}`);
+  }
+  sp.on('dialog',d=>d.accept());
+  for(const exam of exams) {
+    const a=createAttempt(exam);
+    a.order=exam.questions.map(q=>q.id);
+    await sp.evaluate(a=>localStorage.setItem(`berkas-audit:exam-${a.examId}`,JSON.stringify(a)),a);
+    await sp.goto(url+`ujian/${exam.id}/`);
+    for(let index=0;index<exam.questions.length;index++) {
+      const q=exam.questions[index];
+      assert.equal(await sp.locator('#question-prompt').textContent(),q.prompt);
+      assert.deepEqual(await sp.locator('.option-text').allTextContents(),q.options);
+      const overflow=await sp.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
+      assert.equal(overflow,false,`320px ${q.id}: no overflow`);
+      if(index<exam.questions.length-1) await sp.locator('#next-question').click();
+    }
+    await check(sp,`320-cases-${exam.id}`);
+    await sp.screenshot({path:`${out}/320-cases-${exam.id}.png`,fullPage:true});
+    await sp.locator('#submit-exam').click();
+    await sp.locator('#confirm-submit').click();
+    assert.equal(await sp.locator('.review-item').count(),40);
+    await sp.locator('#toggle-reviews').click();
+    assert.equal(await sp.locator('.review-item details[open]').count(),40);
+    await check(sp,`320-reviews-${exam.id}`);
   }
   await small.close();
   const blocked=await browser.newContext({viewport:{width:390,height:844}});
